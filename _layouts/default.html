@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description | strip }}">
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} – {% endif %}{{ site.title }}">
+  <meta property="og:description" content="{{ site.description | strip }}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="{% include root.html %}favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% include root.html %}assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="{% include root.html %}./">Arnab Das</a>
+      <nav aria-label="Main">
+        <a href="{% include root.html %}./"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+        <a href="{% include root.html %}research/"{% if page.url == "/research/" %} aria-current="page"{% endif %}>Research</a>
+        <a href="{% include root.html %}publications/"{% if page.url == "/publications/" %} aria-current="page"{% endif %}>Publications</a>
+        <a href="{% include root.html %}journey/"{% if page.url == "/journey/" %} aria-current="page"{% endif %}>Journey</a>
+        <a href="{% include root.html %}teaching/"{% if page.url == "/teaching/" %} aria-current="page"{% endif %}>Teaching</a>
+        <a href="{% include root.html %}gallery/"{% if page.url == "/gallery/" %} aria-current="page"{% endif %}>Gallery</a>
+        <a href="{% include root.html %}news/"{% if page.url == "/news/" %} aria-current="page"{% endif %}>News</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% if page.title %}
+    <header class="page-head wrap">
+      <h1>{{ page.title }}</h1>
+      {% if page.intro %}<p>{{ page.intro }}</p>{% endif %}
+    </header>
+    {% endif %}
+{{ content }}
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-inner">
+      <div>
+        <h2>Get in touch</h2>
+        <p>I’m always happy to talk about spectroscopy, instruments, or research ideas.</p>
+      </div>
+      <ul class="contact-links">
+        <li><span>Email</span><a href="mailto:arnabdas@umass.edu">arnabdas@umass.edu</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/arnabdaschem/">linkedin.com/in/arnabdaschem</a></li>
+      </ul>
+    </div>
+    <div class="wrap fineprint">
+      <p>© {{ site.time | date: "%Y" }} Arnab Das. Amherst, Massachusetts.</p>
+    </div>
+  </footer>
+</body>
+</html>

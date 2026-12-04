@@ -1,0 +1,33 @@
+# YOUR NEWS LIST
+# --------------
+# To add news: copy the two lines below, paste them at the TOP of the list,
+# and change the date and text. Newest first. Keep the dash and the spaces.
+#
+# - date: Jan 2027
+#   text: Something happened. You can add a [link](https://example.com) like this.
+#
+# The home page shows the 6 newest items; older ones fold under "Older news".
+
+- date: "2026"
+  text: Received the PPG Foundation Fellowship.
+
+- date: "2026"
+  text: Gave an oral presentation at the 44th Regional Meeting on Kinetics and Dynamics.
+
+- date: "2026"
+  text: Gave an oral presentation at the UMass Amherst ResearchFest Symposium.
+
+- date: "2026"
+  text: Presented a poster at the Gordon Research Conference on Molecular Interactions and Dynamics.
+
+- date: "2025"
+  text: Our paper on C–H activation by niobium cations was published in *J. Phys. Chem. A*.
+
+- date: "2025"
+  text: Received the Chemistry Department Ambassador Award, UMass Amherst.
+
+- date: "2024"
+  text: Won the William E. McEwen Award for Outstanding Poster Presentation.
+
+- date: "2024"
+  text: Presented posters at the Gordon Research Conference on Molecular Interactions and Dynamics and the 42nd Regional Meeting on Kinetics and Dynamics.

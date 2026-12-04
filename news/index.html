@@ -1,0 +1,11 @@
+---
+layout: default
+title: News
+---
+<section class="wrap news-page">
+  <ul class="news">
+    {% for item in site.data.news %}
+    <li><span class="when">{{ item.date }}</span><div>{{ item.text | markdownify }}</div></li>
+    {% endfor %}
+  </ul>
+</section>

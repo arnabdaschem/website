@@ -1,0 +1,11 @@
+# Site settings. GitHub reads this file when it builds your site.
+title: Arnab Das
+description: >-
+  Ph.D. candidate in Chemistry at UMass Amherst, working where physical,
+  analytical, instrumentation and computational chemistry meet.
+lang: en
+
+# Files that should not appear on the website
+exclude:
+  - README.md
+  - HOW-TO-UPDATE.md
