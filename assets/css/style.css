@@ -94,8 +94,7 @@ p { margin: 0 0 1em; }
 .lede { font-size: 1.35rem; line-height: 1.5; }
 .hero-text p:not(.lede):not(.actions) { color: var(--muted); }
 
-.portrait { margin: 0; }
-/* <!-- .portrait img { border-radius: 4px; } */
+.portrait { margin: 0; } /* <!-- .portrait img { border-radius: 4px; } */
 .portrait img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 25%; border-radius: 50%; }
 
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.6em; }
