@@ -31,10 +31,22 @@ title: Research
   </div>
 
   <!-- INSTRUMENT PICTURE: swap this photo for the animation later. -->
+    <!-- INSTRUMENT PICTURE: swap this photo for the animation later. -->
+  <!-- INSTRUMENT ANIMATION -->
   <figure class="instrument">
-    <img src="../assets/img/gallery/laser-table.jpg" alt="Arnab adjusting optics on the laser table of the spectroscopy instrument" loading="lazy">
-    <figcaption>Adjusting optics on the laser table of our instrument.</figcaption>
+    <video src="../assets/img/instrument-animation.mp4" poster="../assets/img/instrument-animation-poster.jpg"
+      autoplay muted loop playsinline preload="auto"
+      style="width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid #D8DDE5; background: #fff; cursor: pointer;"
+      aria-label="Animation of the instrument: laser ablation of a metal rod, ions travelling through the ion optics and mass gate to the reflectron, and fragments returning to the detector"></video>
+    <figcaption>How the instrument works, step by step: from laser ablation of the metal rod to the fragments reaching the detector. Click it to pause or play.</figcaption>
   </figure>
+  <script>
+    document.querySelectorAll('.instrument video').forEach(function (v) {
+      v.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); }
+    });
+  </script>
+  
 
   <p class="methods"><span>Methods</span>High-vacuum mass spectrometry, IR laser spectroscopy, pulsed Nd:YAG laser ablation, ion optics, DFT (Gaussian 09), LabVIEW and Python data acquisition</p>
 </section>
