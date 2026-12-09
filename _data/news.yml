@@ -9,6 +9,9 @@
 # The home page shows the 6 newest items; older ones fold under "Older news".
 
 - date: "2026"
+  text: Released [log2com](https://arnabdas.net/code/), a free Python and Perl tool that writes a new Gaussian input from the last geometry in a .log file.
+
+- date: "2026"
   text: Received the PPG Foundation Fellowship.
 
 - date: "2026"
