@@ -3,21 +3,34 @@ layout: default
 title: Code
 intro: Free scripts I’ve written for computational chemistry. Download them, use them, and adapt them to your work.
 ---
+{%- comment -%}
+  This page builds itself from _data/code-tools.yml.
+  To add or change a tool, edit that file, not this one.
+{%- endcomment -%}
+{%- assign groups = site.data["code-tools"] | group_by: "section" -%}
+{%- for group in groups %}
 <section class="block wrap">
-  <h2>Gaussian tools</h2>
+  <h2>{{ group.name }}</h2>
   <ul class="projects">
+    {%- for tool in group.items %}
     <li>
-      <h3>log2com</h3>
-      <p class="where">Python and Perl · MIT license</p>
-      <p>Writes a new Gaussian input (.com) file from the last geometry in a .log file. Handy when an optimization runs out of time, or when you want a frequency or higher-level job from the final structure. It uses your previous input as a template and removes <code>geom=check</code> for you.</p>
+      <h3>{{ tool.name }}</h3>
+      <p class="where">{{ tool.languages }} · {{ tool.license | default: "MIT" }} license</p>
+      {{ tool.description | markdownify }}
       <p class="actions">
-        <a class="btn" href="https://github.com/arnabdaschem/gaussian-log2com/releases/latest/download/log2com.zip">Download (zip)</a>
-        <a class="btn btn-quiet" href="https://github.com/arnabdaschem/gaussian-log2com">Instructions and source</a>
+        {%- if tool.zip %}
+        <a class="btn" href="https://github.com/arnabdaschem/{{ tool.repo }}/releases/latest/download/{{ tool.zip }}">Download (zip)</a>
+        {%- endif %}
+        <a class="btn btn-quiet" href="https://github.com/arnabdaschem/{{ tool.repo }}">Instructions and source</a>
       </p>
-      <p class="methods"><span>How to cite</span>Das, A. (2026). <em>log2com: write a new Gaussian command file from the last geometry in a predecessor .log file</em> [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25025174">https://doi.org/10.5281/zenodo.25025174</a></p>
+      {%- if tool.doi %}
+      <p class="methods"><span>How to cite</span>{{ tool.authors | default: "Das, A." }} ({{ tool.year }}). <em>{{ tool.title | default: tool.name }}</em> [Computer software]. Zenodo. <a href="https://doi.org/{{ tool.doi }}">https://doi.org/{{ tool.doi }}</a></p>
+      {%- endif %}
     </li>
+    {%- endfor %}
   </ul>
 </section>
+{%- endfor %}
 
 <section class="block wrap">
   <h2>Using these tools</h2>

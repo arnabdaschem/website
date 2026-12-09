@@ -30,11 +30,14 @@ Upload a new file called `arnab.jpg` into `assets/img/`, replacing the old one.
 4. Click **Commit changes**.
 
 ## Add a new tool to the Code page
-1. Open `code/index.html` and click the pencil icon.
-2. Copy one whole `<li> … </li>` block (from `<li>` down to its matching `</li>`).
-3. Paste it right after that block, then change the name, the description, the two links and the "How to cite" line.
-   The download link has this pattern (only the repo name and zip name change):
-   `https://github.com/arnabdaschem/REPO-NAME/releases/latest/download/ZIP-NAME.zip`
-4. Click **Commit changes**.
+The Code page builds itself from `_data/code-tools.yml`, just like the news list.
+1. Open `_data/code-tools.yml` on GitHub and click the pencil icon.
+2. Copy one whole tool block (from `- name:` down to `year:`) and paste it at the end of the list.
+3. Change the values. Keep every value in "double quotes" and keep the spaces at the start of each line.
+   Leave out `zip` and `doi` until the tool has a release and a Zenodo DOI.
+4. Click **Commit changes**. The page updates by itself within a minute or two.
 
-A new release of an existing tool needs no website change: the download button always gets the latest version.
+To change a tool's description, edit its `description` line in the same file.
+To change the page heading or subtitle, edit the top lines of `code/index.html`.
+
+A new release of an existing tool needs no website change: the Download button always gets the latest version.

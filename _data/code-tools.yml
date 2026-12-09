@@ -1,0 +1,38 @@
+# YOUR CODE PAGE LIST
+# -------------------
+# The Code page (arnabdas.net/code/) builds itself from this list.
+# To add a tool: copy one whole block below (from "- name:" down to "year:"),
+# paste it at the END of the list, and change the values.
+#
+# Rules that keep it working:
+#   - Keep the dash before "name", and two spaces before every other line.
+#   - Put every value in "double quotes" (titles often contain a colon).
+#   - Tools with the same "section" are shown together under that heading.
+#   - In "description", put code words in `backticks`.
+#   - Leave out "zip" until the tool has a release, and "doi" until Zenodo
+#     gives you one: the Download button and "How to cite" then stay hidden.
+#   - "authors" is optional. Without it the citation says "Das, A.".
+#     For a shared tool write e.g. "Das, A.; Metz, R. B."
+#
+# What each line does:
+#   name        the short name shown on the page
+#   section     the heading the tool appears under
+#   languages   e.g. "Python and Perl"
+#   license     usually "MIT"
+#   description one or two sentences about what it does
+#   repo        the GitHub repository name (after arnabdaschem/)
+#   zip         the file name you attach to each GitHub release
+#   doi         the "all versions" DOI from Zenodo (without https://doi.org/)
+#   title       the full title used in the citation
+#   year        the year of the first release
+
+- name: "log2com"
+  section: "Gaussian tools"
+  languages: "Python and Perl"
+  license: "MIT"
+  description: "Writes a new Gaussian input (.com) file from the last geometry in a .log file. Handy when an optimization runs out of time, or when you want a frequency or higher-level job from the final structure. It uses your previous input as a template and removes `geom=check` for you."
+  repo: "gaussian-log2com"
+  zip: "log2com.zip"
+  doi: "10.5281/zenodo.25025174"
+  title: "log2com: write a new Gaussian command file from the last geometry in a predecessor .log file"
+  year: "2026"
