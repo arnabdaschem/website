@@ -9,8 +9,10 @@
 #   - Put every value in "double quotes" (titles often contain a colon).
 #   - Tools with the same "section" are shown together under that heading.
 #   - In "description", put code words in `backticks`.
-#   - Leave out "zip" until the tool has a release, and "doi" until Zenodo
-#     gives you one: the Download button and "How to cite" then stay hidden.
+#   - Leave out "zip" until the tool has a release: the Download button
+#     then stays hidden.
+#   - Leave out "doi": it is added here by itself within a few hours of the
+#     tool's first Zenodo DOI, and "How to cite" then appears on the page.
 #   - "authors" is optional. Without it the citation says "Das, A.".
 #     For a shared tool write e.g. "Das, A.; Metz, R. B."
 #
