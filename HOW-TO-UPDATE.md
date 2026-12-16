@@ -30,25 +30,41 @@ Upload a new file called `arnab.jpg` into `assets/img/`, replacing the old one.
 4. Click **Commit changes**.
 
 ## Add a new tool to the Code page
-The Code page builds itself from `_data/code-tools.yml`, just like the news list.
-1. Open `_data/code-tools.yml` on GitHub and click the pencil icon.
-2. Copy one whole tool block (from `- name:` down to `year:`) and paste it at the end of the list.
-3. Change the values. Keep every value in "double quotes" and keep the spaces at the start of each line.
-   Leave out `zip` until the tool has a release. Always leave out `doi`: it is added by itself (see below).
-4. Click **Commit changes**. The page updates by itself within a minute or two.
+You never edit the list for this. The tool appears by itself after its first release.
 
-To change a tool's description, edit its `description` line in the same file.
+1. Open [a new repository from the template](https://github.com/new?template_name=tool-template&template_owner=arnabdaschem), name it, choose **Public**, and create it.
+2. Upload your script, `README.md` and `LICENSE.md`. About a minute later `CITATION.cff` appears by itself.
+3. On [zenodo.org](https://zenodo.org), open **GitHub** from your account menu, click **Sync now**, and turn on the switch next to the repository.
+4. In the repository, click **Releases**, then **Create a new release**. Type the tag `v1.0.0` and click **Publish release**.
+
+The README and `CITATION.cff` get the DOI within about half an hour, and the Code page shows the tool within a few hours.
+To update the Code page right away: **Actions** > **Update the Code page from Zenodo** > **Run workflow**.
+
+**What the README should look like:** the first line is the title, such as `# geom: pull one geometry out of a Gaussian log file`, and the first paragraph says what the tool does. The citation and the Code page use these two.
+
+**A new version of a tool:** upload the changed files and publish a release with the next number, such as `v1.1.0`. The DOI stays the same.
+
+**To change the wording on the Code page:** edit the tool in `_data/code-tools.yml`. Your wording is never overwritten.
+**To hide a tool:** put a `#` in front of every line of its block in that file.
 To change the page heading or subtitle, edit the top lines of `code/index.html`.
 
-A new release of an existing tool needs no website change: the Download button always gets the latest version.
+**If GitHub emails you that a run failed:** open the link in the email. The message says what to do. The usual reason is that the Zenodo switch was off when the release was published.
+If this website's repository has no activity for 60 days, GitHub pauses the timed check. Turn it back on from the Actions page.
 
-## Zenodo DOIs (automatic)
-Once per new tool, before its first release:
-1. On [zenodo.org](https://zenodo.org), open **GitHub** from your account menu, click **Sync now**, and turn on the switch next to the repository.
-2. Copy `.github/workflows/zenodo-doi.yml` from `gaussian-geom` into the new repository, unchanged.
+### The template
+`tool-template` holds one file, `.github/workflows/zenodo-doi.yml`. A repository made without the template only needs this file added:
 
-Then publish the release. Zenodo creates the DOI, the tool's README and `CITATION.cff` get it within about half an hour, and the Code page gets it within about three hours.
-To update the Code page right away: **Actions** > **Add Zenodo DOIs to the Code page** > **Run workflow**.
-
-Later releases keep the same "all versions" DOI, so nothing needs to change.
-If this website's repository has no activity for 60 days, GitHub pauses the timed check. Turn it back on from the same Actions page.
+```yaml
+name: Citation and DOI
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  citation:
+    uses: arnabdaschem/website/.github/workflows/tool-doi.yml@main
+```

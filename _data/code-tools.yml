@@ -1,18 +1,16 @@
 # YOUR CODE PAGE LIST
 # -------------------
 # The Code page (arnabdas.net/code/) builds itself from this list.
-# To add a tool: copy one whole block below (from "- name:" down to "year:"),
-# paste it at the END of the list, and change the values.
+# New tools are added at the end by themselves, within a few hours of their
+# first Zenodo DOI. You can then change any text here; it is never overwritten.
+# To hide a tool, put a # in front of every line of its block.
 #
 # Rules that keep it working:
 #   - Keep the dash before "name", and two spaces before every other line.
 #   - Put every value in "double quotes" (titles often contain a colon).
 #   - Tools with the same "section" are shown together under that heading.
 #   - In "description", put code words in `backticks`.
-#   - Leave out "zip" until the tool has a release: the Download button
-#     then stays hidden.
-#   - Leave out "doi": it is added here by itself within a few hours of the
-#     tool's first Zenodo DOI, and "How to cite" then appears on the page.
+#   - A missing "zip" or "doi" is filled in by itself after a release.
 #   - "authors" is optional. Without it the citation says "Das, A.".
 #     For a shared tool write e.g. "Das, A.; Metz, R. B."
 #
@@ -46,6 +44,5 @@
   description: "Pulls one geometry out of a Gaussian .log file: the first, last or n-th point of a scan or optimization, or the lowest- or highest-energy one. It prints the coordinates and saves them to a small file, ready to paste into a new Gaussian input. Add `all` to choose from every SCF step instead of only converged points."
   repo: "gaussian-geom"
   zip: "geom.zip"
-  doi: "10.5281/zenodo.25267802"
   title: "geom: pull one geometry (first, last, n-th, lowest or highest energy) out of a Gaussian log file"
   year: "2026"
