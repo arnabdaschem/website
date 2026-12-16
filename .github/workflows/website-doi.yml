@@ -1,6 +1,6 @@
-# Adds a tool's Zenodo DOI to _data/code-tools.yml by itself.
-# Tools that already have a "doi" line are left alone.
-name: Add Zenodo DOIs to the Code page
+# Adds every tool that has a Zenodo DOI to _data/code-tools.yml by itself.
+# Entries that are already there keep their text.
+name: Update the Code page from Zenodo
 
 on:
   schedule:
@@ -9,7 +9,7 @@ on:
     branches: [main]
     paths:
       - _data/code-tools.yml
-      - .github/workflows/website-doi.yml
+      - .github/**
   workflow_dispatch:          # the "Run workflow" button
   pull_request:               # only reports what Zenodo has, changes nothing
     paths:
@@ -30,6 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 .github/scripts/zenodo_doi.py website --check
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   update:
     if: github.event_name != 'pull_request'
@@ -42,6 +44,8 @@ jobs:
         with:
           ref: main
       - run: python3 .github/scripts/zenodo_doi.py website
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Save and rebuild the site
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,7 +56,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Add Zenodo DOI to the Code page"
+          git commit -am "Update the Code page from Zenodo"
           git pull --rebase origin main
           git push origin HEAD:main
           # A push made by a workflow does not rebuild GitHub Pages, so ask for it.

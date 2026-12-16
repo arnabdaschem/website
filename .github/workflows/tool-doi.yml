@@ -1,7 +1,8 @@
-# Shared by the tool repositories (gaussian-geom and any later one).
-# After a release it waits for the Zenodo DOI and adds it to that
-# repository's README.md and CITATION.cff.
-name: Add Zenodo DOI to a tool repository
+# Shared by all tool repositories. They only hold a short file that calls this.
+#   Files uploaded:    writes CITATION.cff from README.md.
+#   Release published: attaches a zip if there is none, waits for the Zenodo
+#                      DOI and adds it to README.md and CITATION.cff.
+name: Citation and DOI for a tool repository
 
 on:
   workflow_call:
@@ -9,11 +10,14 @@ on:
 permissions: {}
 
 jobs:
-  add-doi:
+  citation:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.event.repository.default_branch }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,19 +30,39 @@ jobs:
           path: website
           sparse-checkout: .github/scripts
           persist-credentials: false
-      - working-directory: tool
-        run: python3 ../website/.github/scripts/zenodo_doi.py tool "$GITHUB_REPOSITORY" --wait 30
-      - name: Save
+      - name: Attach a zip to the release
+        if: github.event_name == 'release'
         working-directory: tool
         env:
-          BRANCH: ${{ github.event.repository.default_branch }}
+          TAG: ${{ github.event.release.tag_name }}
+          NAME: ${{ github.event.repository.name }}
         run: |
-          if git diff --quiet; then
+          zips='.assets[].name | select(ascii_downcase | endswith(".zip"))'
+          if [ -n "$(gh release view "$TAG" --json assets --jq "$zips")" ]; then
+            echo "The release already has a zip."
+            exit 0
+          fi
+          # keep the file name of earlier releases, so download links keep working
+          zip=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq "[.[] | $zips][0] // empty")
+          zip=${zip:-$NAME.zip}
+          git fetch --quiet --depth 1 origin "refs/tags/$TAG:refs/tags/$TAG"
+          git archive --format=zip --prefix="${zip%.*}/" -o "$RUNNER_TEMP/$zip" "$TAG" -- . ':(exclude).github' ':(exclude).gitignore'
+          gh release upload "$TAG" "$RUNNER_TEMP/$zip" || echo "::warning::Could not attach $zip to the release."
+      - name: Write the citation
+        working-directory: tool
+        env:
+          WAIT: ${{ github.event_name != 'push' && '30' || '' }}
+        run: python3 ../website/.github/scripts/zenodo_doi.py tool "$GITHUB_REPOSITORY" ${WAIT:+--wait "$WAIT"}
+      - name: Save
+        working-directory: tool
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
             echo "Nothing new."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Add Zenodo DOI"
+          git commit -m "Update citation"
           git pull --rebase origin "$BRANCH"
           git push origin "HEAD:$BRANCH"
