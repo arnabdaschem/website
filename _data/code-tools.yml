@@ -51,7 +51,7 @@
 - name: "trial2"
   section: "Other tools"
   languages: "Python"
-  license: "See repository"
+  license: "MIT"
   description: "print"
   repo: "trial2"
   zip: "trial2.zip"
