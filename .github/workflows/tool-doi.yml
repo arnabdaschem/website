@@ -1,0 +1,44 @@
+# Shared by the tool repositories (gaussian-geom and any later one).
+# After a release it waits for the Zenodo DOI and adds it to that
+# repository's README.md and CITATION.cff.
+name: Add Zenodo DOI to a tool repository
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  add-doi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: tool
+      - uses: actions/checkout@v4
+        with:
+          repository: arnabdaschem/website
+          ref: main
+          path: website
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - working-directory: tool
+        run: python3 ../website/.github/scripts/zenodo_doi.py tool "$GITHUB_REPOSITORY" --wait 30
+      - name: Save
+        working-directory: tool
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Add Zenodo DOI"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
