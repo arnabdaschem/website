@@ -36,3 +36,13 @@
   doi: "10.5281/zenodo.25025174"
   title: "log2com: write a new Gaussian command file from the last geometry in a predecessor .log file"
   year: "2026"
+
+- name: "geom"
+  section: "Gaussian tools"
+  languages: "Perl"
+  license: "MIT"
+  description: "Pulls one geometry out of a Gaussian .log file: the first, last or n-th point of a scan or optimization, or the lowest- or highest-energy one. It prints the coordinates and saves them to a small file, ready to paste into a new Gaussian input. Add `all` to choose from every SCF step instead of only converged points."
+  repo: "gaussian-geom"
+  zip: "geom.zip"
+  title: "geom: pull one geometry (first, last, n-th, lowest or highest energy) out of a Gaussian log file"
+  year: "2026"
